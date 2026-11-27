@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Authentication</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+    }
+
+    .tabs button {
+      width: 50%;
+      padding: 12px;
+      border: none;
+      background: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .tabs button.active {
+      color: #667eea;
+      border-bottom: 3px solid #667eea;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    .password-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .password-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .show-btn {
+      border: none;
+      background: #eee;
+      padding: 0 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .submit-btn:hover {
+      background: #5365d8;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: #d00;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>User Authentication</h2>
+
+    <div class="tabs">
+      <button id="loginTab" class="active"
+        type="button" onclick="showForm('login')">
+        Login
+      </button>
+
+      <button id="registerTab"
+        type="button" onclick="showForm('register')">
+        Register
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail"
+          placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <div class="password-row">
+          <input type="password" id="loginPassword"
+            placeholder="Enter password" required>
+          <button type="button" class="show-btn"
+            onclick="togglePassword('loginPassword', this)">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">Login</button>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="registerForm" class="hidden">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name"
+          placeholder="Enter your name"
+          minlength="2" maxlength="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail"
+          placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <div class="password-row">
+          <input type="password" id="registerPassword"
+            placeholder="Minimum 12 characters"
+            minlength="12" maxlength="72" required>
+          <button type="button" class="show-btn"
+            onclick="togglePassword('registerPassword', this)">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">
+        Create Account
+      </button>
+    </form>
+
+    <p id="message" class="message" aria-live="polite"></p>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:5000";
+
+    function showForm(type) {
+      const isLogin = type === "login";
+
+      document.getElementById("loginForm")
+        .classList.toggle("hidden", !isLogin);
+
+      document.getElementById("registerForm")
+        .classList.toggle("hidden", isLogin);
+
+      document.getElementById("loginTab")
+        .classList.toggle("active", isLogin);
+
+      document.getElementById("registerTab")
+        .classList.toggle("active", !isLogin);
+
+      document.getElementById("message").textContent = "";
+    }
+
+    function togglePassword(id, button) {
+      const input = document.getElementById(id);
+
+      input.type = input.type === "password"
+        ? "text"
+        : "password";
+
+      button.textContent =
+        input.type === "password" ? "Show" : "Hide";
+    }
+
+    async function sendRequest(endpoint, data) {
+      const response = await fetch(API_URL + endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Request failed");
+      }
+
+      return result;
+    }
+
+    function displayMessage(text, success = false) {
+      const message = document.getElementById("message");
+      message.textContent = text;
+      message.className =
+        "message " + (success ? "success" : "error");
+    }
+
+    // Register
+    document.getElementById("registerForm")
+      .addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        try {
+          const result = await sendRequest("/register", {
+            name: document.getElementById("name").value.trim(),
+            email: document.getElementById("registerEmail").value.trim(),
+            password: document.getElementById("registerPassword").value
+          });
+
+          displayMessage(result.message, true);
+          this.reset();
+
+          setTimeout(() => showForm("login"), 1000);
+        } catch (error) {
+          displayMessage(error.message);
+        }
+      });
+
+    // Login
+    document.getElementById("loginForm")
+      .addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        try {
+          const result = await sendRequest("/login", {
+            email: document.getElementById("loginEmail").value.trim(),
+            password: document.getElementById("loginPassword").value
+          });
+
+          // Demo: keep the token in memory, not localStorage.
+          // A production app should prefer a secure HttpOnly cookie.
+          window.authToken = result.token;
+
+          displayMessage(
+            "Welcome, " + result.user.name + "! Login successful.",
+            true
+          );
+
+          this.reset();
+        } catch (error) {
+          displayMessage(error.message);
+        }
+      });
+  </script>
+</body>
+</html>

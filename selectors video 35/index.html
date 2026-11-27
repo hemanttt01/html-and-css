@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* .box:first-child{
+            background-color: aqua;
+        } */
+        /* .box:nth-child(2){
+            background-color: brown;
+        } */
+        /* .box:first-child:first-line {
+            color: rgb(135, 76, 3);
+        } */
+         /* .boxes *{
+            color: blue;
+            border: 2px solid black;
+         }
+             .box, [data-color=primary]{
+            padding-top: 35px;
+            background-color: aqua;
+            margin-top: 35px;
+         } */
+          /* .box:nth-child(odd){
+            background-color: bisque;
+          } */
+           .box:nth-last-child(1){
+            background-color: brown;
+           }
+            
+             /* .boxes::selection{
+                background-color: aqua;
+                color: blue;
+             } */
+             ::selection{
+                background-color: aqua;
+                color: blue;
+             }
+             .boxes::before{
+                content: "heyy i am hemant jangid";
+                color: blueviolet;
+             }
+             .boxes::after{
+                content: "my websites";
+                color: rgb(59, 5, 110);
+             }
+             .box::first-letter{
+                color: peru;
+                font-size: 25px;
+             }
+             input::placeholder{
+                /* background-color: rgb(206, 206, 216); */
+                color: rgb(206, 15, 15);
+             }
+    </style>
+</head>
+
+<body>
+    <div class="boxes">
+        <div data-color="primary" class="box">heyy i am first child
+        </div>
+        <div class="box"> heyy i am box</div>
+        <div class="box">heyy i am box</div>
+        <input type="" placeholder="i am a cs student">
+        
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css media quart</title>
+    <style>
+        @media screen and (orientation: landscapet){
+            body{
+                border: 2px solid black;
+            }
+        }
+        @media only screen and (max-width: 455px ){
+        body{ 
+            background-color: bisque;
+            .boxes{
+                flex-direction: column;
+            }
+        }}
+        .boxes{
+            display: flex;
+
+        }
+        .box{
+            height: 344px;
+            width: 344px;
+            padding: 3px;
+            margin: 3px;
+            background-color: steelblue;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        heyy i am red body guy
+    </div>
+    <div class="boxes"">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+</body>
+</html> 

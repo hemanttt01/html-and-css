@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css variable</title>
+
+    <style>
+:root{
+    --color: blue;
+    --seccolor: rgb(61, 61, 81);
+    --defopicity:0.5;
+}
+        *{
+            margin: 0;
+            padding: 0;
+        } 
+        ul{
+            display: flex;
+        }
+        ul li{
+            list-style: none;
+            opacity: var(--defopicity);
+            padding: 35px;
+            padding: 35px;
+            border: 2px solid var(--seccolor);
+        }
+        li:first-child{
+            --color: rgb(39, 39, 56);
+            background-color: var(--color);
+        }
+   .nav{ 
+    background-color: var(--color,rgb(116, 116, 121));
+}
+.container{
+    background-color: var(--seccolor);
+}
+    </style>
+</head>
+
+<body>
+    <div class="nav" >
+        <nav>
+            <ul>
+                <li>home</li>
+                <li>car</li>
+                <li>chaman</li>
+            </ul>
+        </nav>
+    </div>
+    <div class="container">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae est, deleniti, blanditiis debitis ut magni
+        a quod incidunt fugiat iste numquam ipsam voluptatem?
+    </div>
+</body>
+
+</html>

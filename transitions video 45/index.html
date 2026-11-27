@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            background-color: aquamarine;
+            height: 50vh;
+            width: 90vw;
+
+        }
+        .box{
+            background-color: rgb(220, 130, 12);
+            height: 10vh;
+            width: 15vw;
+            /* transition-property: background-color, transform; */
+            /* transition-property: all; */
+            /* transition-duration: 1s ;
+            transition-delay: 0.2s  ; */
+            /* transition-timing-function: ease-in-out ;
+             */
+             /* transition-timing-function: (0.32, 0.75, 0.76, 0.79); */
+             transition: all 3s ease-in-out 0.5s;
+            
+        }
+        .translate{
+            transform: translateX(10vw) translateY(10vh) scale(2);
+            background-color: brown; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box translate">
+
+        </div>
+    </div>
+    
+</body>
+</html>
